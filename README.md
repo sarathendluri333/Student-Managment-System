@@ -1,254 +1,291 @@
-# 🎓 Secure Student Portal – Full Stack Java Application
+# 🎓 StudentVault – Secure Student Portal
 
-## 📘 Description
-The **Secure Student Portal** is a full-stack Java web application developed using **JSP**, **Servlets**, **JDBC**, and **MySQL**.
-It provides a secure login authentication system with role-based access.
-The **administrator (id = 1)** can view all student details, while regular student users can log in to view only their own information.
+## 📌 Overview
+
+StudentVault is a full-stack Java web application developed to securely manage student information through authentication and role-based access control.
+The application allows students to register, log in, view their personal details, and update account information. It also provides administrative access where the admin can view and manage all student records.
+This project was built to strengthen practical knowledge of Java web development concepts such as Servlets, JSP, JDBC connectivity, session handling, and MVC architecture.
 
 ---
 
 ## ✨ Features
-- 🔐 **User Authentication** – Secure login and registration system
-- 👨‍💼 **Role-Based Access** – Admin (id = 1) can view all student records
-- 👩‍🎓 **Student Dashboard** – Students can view their own details
-- 🧩 **Database Integration** – Connected to MySQL via JDBC
-- 🧠 **MVC Architecture** – Structured and maintainable code
-- 💻 **Responsive UI** – Designed using JSP, HTML, CSS, and Bootstrap
+
+### 🔐 Secure Authentication
+- User registration and login functionality
+- Credential validation using JDBC and MySQL
+
+### 👨‍💼 Role-Based Access Control
+- Admin access for managing all student records
+- Student-specific access to personal information only
+
+### 👩‍🎓 Student Dashboard
+- View personal details
+- Update account information
+- Access personalized dashboard
+
+### 🗄 Database Integration
+- Real-time data storage and retrieval using MySQL
+- JDBC connectivity for database operations
+
+### 🧩 MVC-Based Architecture
+- Structured implementation using Model-View-Controller pattern
+- Separation of presentation, business logic, and data access
+
+### 💻 Responsive User Interface
+- User-friendly pages designed using JSP, HTML, CSS, and Bootstrap
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠 Tech Stack Used
+
 | Layer | Technology |
-|-------|-------------|
-| **Frontend** | JSP, HTML, CSS, Bootstrap |
-| **Backend** | Java Servlets, JDBC |
-| **Database** | MySQL |
-| **Server** | Apache Tomcat |
+|------|------------|
+| Frontend | JSP, HTML5, CSS3, Bootstrap |
+| Backend | Java Servlets, JDBC |
+| Database | MySQL |
+| Server | Apache Tomcat |
+| Version Control | Git & GitHub |
+| IDE | Eclipse |
 
 ---
 
-## 🚀 How It Works
-1. Users register or log in using valid credentials.
-2. If `id = 1`, the user is recognized as the **Administrator**.
-3. The **Administrator** can view all student details stored in the database.
-4. Regular users (students) can log in to view only their personal information.
-5. Data is managed dynamically via JDBC and displayed using JSP pages.
+## 🏗 System Architecture
+
+This project follows the **MVC (Model-View-Controller)** design pattern.
+
+### Model
+Handles student data and database operations.
+
+### View
+JSP pages for user interaction.
+
+### Controller
+Servlets process requests and control application flow.
+
+---
+
+## 🚀 Application Workflow
+
+### User Flow
+
+1. New users register with valid details
+2. Existing users log in using credentials
+3. Session is created after successful authentication
+4. Users are redirected based on their role
+
+### Admin Access
+If the logged-in user's ID is **1**, the system grants administrator access.
+
+Admin can:
+- View all registered student details
+- Manage student records
+
+### Student Access
+Regular students can:
+- View their personal information
+- Update profile details
+- Access individual dashboard
 
 ---
 
 ## 📂 Project Structure
 
-This project follows the **Model-View-Controller (MVC)** design pattern:
+```bash
+StudentVault/
+│
+├── java/com/
+│   └── pentagon/
+│       ├── Conn/
+│       │   └── Connectors.java
+│       │
+│       ├── StudentDAO/
+│       │   ├── StudentDAO.java
+│       │   └── StudentDAOImp.java
+│       │
+│       ├── StudentDTO/
+│       │   └── Student.java
+│       │
+│       └── student/dynamic/
+│           ├── Dashboard.java
+│           ├── Forgotpassword.java
+│           ├── Login.java
+│           ├── Signup.java
+│           └── UpdateAccount.java
+│
+├── webapp/
+│   ├── index.jsp
+│   ├── login.jsp
+│   ├── register.jsp
+│   ├── dashboard.jsp
+│   ├── forgotpassword.jsp
+│   ├── updateAccount.jsp
+│   └── viewStudents.jsp
+│
+├── WEB-INF/
+│   └── web.xml
+│
+└── README.md
+```
+
+---
+
+## ⚙️ Installation & Setup
+
+### 1. Clone Repository
 
 ```bash
-Student-Management-System-FullStack-Java/
-│
-├── 📁 java/com/
-│   └── 📁 pentagon/
-│       ├── 📁 Conn/
-│       │   └── Connectors.java                   # Establishes MySQL database connection
-│       │
-│       ├── 📁 StudentDAO/
-│       │   ├── StudentDAO.java                   # Interface defining student data operations
-│       │   └── StudentDAOImp.java                # Implements DAO methods using JDBC
-│       │
-│       ├── 📁 StudentDTO/
-│       │   └── Student.java                      # Data Transfer Object (student model class)
-│       │
-│       └── 📁 student/dynamic/
-│           ├── Dashboard.java                    # Servlet handling dashboard display
-│           ├── Forgotpassword.java               # Servlet for password recovery
-│           ├── Login.java                        # Servlet managing login authentication
-│           ├── Signup.java                       # Servlet handling new user registration
-│           └── UpdateAccount.java                # Servlet for updating student information
-│
-├── 📁 webapp/                                    # Frontend JSP and resource files
-│   ├── index.jsp                                 # Homepage or welcome page
-│   ├── login.jsp                                 # User login page
-│   ├── register.jsp                              # Registration page
-│   ├── dashboard.jsp                             # Dashboard after login
-│   ├── forgotpassword.jsp                        # Forgot password form
-│   ├── updateAccount.jsp                         # Update profile page
-│   └── viewStudents.jsp                          # Admin-only page showing all student data
-│
-├── ⚙️  web.xml                                   # Servlet mapping and configuration
-├── 🧩  .classpath                                # Java classpath configuration
-├── 🧩  .project                                  # Eclipse project settings
-└── 📝  README.md                                 # Project documentation
+git clone https://github.com/your-username/StudentVault.git
+cd StudentVault
 ```
-## 🚀 Setup and Installation
-
-To run this project on your local machine, follow these steps:
-
-1.  **Clone the Repository**
-    ```bash
-    git clone [https://github.com/your-username/Secure-Student-Portal.git](https://github.com/your-username/Secure-Student-Portal.git)
-    cd Secure-Student-Portal
-    ```
-
-2.  **Database Setup**
-    * Open your MySQL server (e.g., MySQL Workbench).
-    * Create a new database for the project.
-        ```sql
-        CREATE DATABASE student_portal;
-        ```
-    * Create the necessary tables (e.g., `users`, `students`).
-        ```sql
-        -- You will need to add your full schema here.
-        -- Example:
-        CREATE TABLE users (
-          id INT PRIMARY KEY AUTO_INCREMENT,
-          username VARCHAR(50) NOT NULL UNIQUE,
-          password VARCHAR(100) NOT NULL,
-          email VARCHAR(100)
-        );
-        ```
-
-3.  **Configure JDBC**
-    * Navigate to the database utility class (e.g., `src/main/java/.../util/DBUtil.java`).
-    * Update the JDBC connection string with your database URL, username, and password.
-        ```java
-        private static final String DB_URL = "jdbc:mysql://localhost:3306/student_portal";
-        private static final String DB_USER = "your_mysql_username";
-        private static final String DB_PASS = "your_mysql_password";
-        ```
-    * **Important:** Download the [MySQL JDBC Driver](https://dev.mysql.com/downloads/connector/j/) and add the `.jar` file to your `webapp/WEB-INF/lib` directory.
-4.  **Build and Deploy**
-    * Open the project in your IDE (e.g., Eclipse IDE for Java EE Developers, IntelliJ IDEA Ultimate).
-    * Configure an Apache Tomcat server.
-    * Right-click the project and select "Run As" > "Run on Server".
-    * Access the application in your browser at `http://localhost:8080/Secure-Student-Portal/` (the context path may vary).
-
----
-## 🧠 Key Concepts & Technologies Used
-
-This project demonstrates the following core Java web concepts:
-
-# Servlets and JSP Notes
-
-## 1. Servlets
-A technology used to develop dynamic web applications.
-Servlet is an interface present in the Jakarta applications package.
-
-### Application Logic Tiers
-* **Frontend:** Presentation logic
-* **Backend:** Persistence logic
-* **Database:** Storage logic
 
 ---
 
-## 2. Servlet Hierarchy
-The general hierarchy is `HttpServlet` extends `GenericServlet` which implements `Servlet`.
+### 2. Configure MySQL Database
 
-### Servlet Interface
-We can't use the `Servlet` interface directly because it contains unimplemented methods.
+Create database:
 
-### GenericServlet
-An abstract class present in the Jakarta package.
-It contains both concrete methods and abstract methods.
+```sql
+CREATE DATABASE student_portal;
+```
 
-* **Concrete methods:** `init()` and `destroy()`.
-* **Abstract method:** `service()`.
+Create table:
 
-It can throw `ServletException` & `IOException`.
-
-**Drawback:** It shows the data in the URL. Hence, we use `HttpServlet`.
-
-### HttpServlet
-An abstract class present in the `Jakarta.servlet.http` package.
-The `HttpServlet` class does not contain abstract methods.
-
-In Java, we can create an abstract class without any abstract methods for the following reasons:
-1.  To convey a message that a class has a partial or dummy implementation.
-2.  To convey a message that we can't create an object for the class.
-
-`HttpServlet` is given as an abstract class to indicate to developers that it is an incomplete class.
-
-`HttpServlet` class has defined `doXXX()` methods (like `doGet()`, `doPost()`, `doPut()`, `doDelete()`, `doTrace()`, `doOptions()`, `doHead()`) with some dummy implementation logic.
-Developers must override the required `doXXX()` methods in their servlet classes.
-The `doXXX()` methods take `HttpServletRequest` and `HttpServletResponse` objects as arguments.
+```sql
+CREATE TABLE students (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(50),
+    email VARCHAR(100),
+    password VARCHAR(100),
+    course VARCHAR(50)
+);
+```
 
 ---
 
-## 3. Servlet Lifecycle
-This describes the phases from servlet object creation to servlet object destruction. There are 3 main phases (plus initialization).
-For a single servlet, we can have only one servlet object.
+### 3. Configure JDBC Connection
 
-### 1. Instantiation (Object Creation Phase)
-* The servlet object gets created when the client makes the first request.
-* The web container creates the object by using the default constructor.
-* When the servlet object is created, the `ServletConfig` object also gets created.
-* The `ServletConfig` object is limited to that particular servlet object.
+Update database credentials in:
 
-### 2. Initialization
-* The `init()` method is responsible for making initializations to the servlet object.
-* The `init()` method will accept the `ServletConfig` object as an argument.
-* If it fails to initialize, it will call `ServletException`.
+```java
+Connectors.java
+```
 
-### 3. Service Phase
-* This phase occurs when the client makes a request.
-* The request (`req`) and response (`res`) objects get created.
-* The Web Container is responsible for creating the `req` and `res` objects.
-* The `service()` method accepts `req` and `res` as arguments.
+Example:
 
-### 4. Destruction Phase
-* The `destroy()` method is responsible for the termination of the servlet object.
-* When the server stops, the servlet object gets destroyed by `destroy()`.
+```java
+private static final String URL = "jdbc:mysql://localhost:3306/student_portal";
+private static final String USER = "root";
+private static final String PASSWORD = "your_password";
+```
 
 ---
 
-## 4. Reading Form Data
-* You can read form data by using the `getParameter()` method.
-* This method accepts a key in the form of a string.
-* **Signature:** `public String getParameter (String key);`
+### 4. Add MySQL JDBC Driver
+
+Download MySQL Connector/J and add it to:
+
+```bash
+WEB-INF/lib
+```
 
 ---
 
-## 5. JSP (JavaServer Pages)
-* JSP stands for JavaServer Page.
-* It helps to make a static page dynamic in nature.
-* It is a combination of HTML and Servlet. Each JSP is a servlet itself.
-* It is used to have Java code inside an HTML page.
+### 5. Deploy on Apache Tomcat
 
-### JSP Tags
-* **Scriptlet Tag (`<% ... %>`):** Used to embed Java code.
-* **Page Directive (`<%@ page ... %>`):** Used to import classes (e.g., `<%@ page import="java.util.List" %>`).
-* **Expression Tag (`<%= ... %>`):** Used to print a value directly to the HTML output (e.g., `<%= student.getName() %>`).
+- Import project into Eclipse
+- Configure Apache Tomcat Server
+- Run project on server
 
----
+Access application:
 
-## 6. Request Dispatching
-* The process of chaining from one resource to another resource.
-* It is the process of forwarding data from one resource to another resource, or including the resource.
-* This can be implemented by using the `RequestDispatcher` interface.
-* **Syntax:** `RequestDispatcher rd = req.getRequestDispatcher("next_resource");`
-* `RequestDispatcher` has 2 methods:
-    1.  `forward(req, resp);`
-    2.  `include(req, resp);`
+```bash
+http://localhost:8080/StudentVault/
+```
 
 ---
 
-## 7. Sessions
-* By default, the HTTP protocol exhibits stateless behavior.
-* This means the HTTP protocol doesn't remember anything about a previous request in the current request.
-* Even if the same client is sending multiple requests, the HTTP protocol assumes different clients are sending the requests. Each request is treated as an independent request.
-* By default, web applications also exhibit stateless behavior.
+## 🧠 Core Concepts Implemented
+
+### Servlet Lifecycle
+- Initialization
+- Request processing
+- Response handling
+- Destruction
 
 ### Session Management
-* A mechanism that provides stateful communication between a server and a client over multiple requests.
-* **Stateful behavior** means the web application will remember the information/data of a client over multiple requests.
-* If one client has made 'n' requests to a server, only one session object is created.
-* If there are two clients logged in, then two session objects are created (one per each).
+Used HttpSession for maintaining logged-in user sessions.
 
-### HttpSession Syntax
-* `HttpSession session = req.getSession();`
-* `session = req.getSession(true);` // Should create a new session object
-* `session = req.getSession(false);` // Should carry the previous session object
+### Request Dispatching
+Used RequestDispatcher for forwarding requests between resources.
+
+### JDBC Connectivity
+Integrated Java application with MySQL database.
+
+### Authentication & Authorization
+Implemented secure login verification and role-based access.
+
+---
+
+## 🛑 Challenges Faced
+
+During development, the following challenges were addressed:
+
+- Managing user sessions
+- Implementing role-based dashboard access
+- Handling database connection exceptions
+- Maintaining proper request flow
+- Deploying and configuring Tomcat server
 
 ---
 
-## 8. Other Definitions
-* **Parameter:** Data provided in key & value pair. The key return type is `String`, and the value return type is `String`.
-* **Argument:** Data provided in a key & value pair. The value return type is `Object`.
+## 📚 Learning Outcomes
+
+Through this project, I gained practical experience in:
+
+- Java Web Application Development
+- JSP and Servlet Integration
+- JDBC Programming
+- MySQL Database Design
+- MVC Architecture
+- Session Handling
+- Debugging Deployment Errors
 
 ---
+
+## 🔮 Future Enhancements
+
+Planned improvements include:
+
+- Password encryption using BCrypt
+- Email-based password recovery
+- Attendance management module
+- File upload support
+- REST API integration
+- Admin analytics dashboard
+
+---
+
+## 📸 Screenshots
+
+Add project screenshots here:
+
+- Login Page
+- Registration Page
+- Student Dashboard
+- Admin Dashboard
+
+---
+
+## 👨‍💻 Author
+
+**Sarath Babu Endluri**
+
+📧 sarathendluri90@gmail.com  
+🔗 Portfolio: https://sarathendluri333.github.io/  
+🔗 LinkedIn: https://linkedin.com/in/sarath-endluri-0056242bb
+
+---
+
+## 📄 License
+
+This project is developed for educational and learning purposes.
